@@ -13,7 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://junny0204.github.io/richer-hu/"
 WORKS = json.loads((ROOT / "data" / "works.json").read_text(encoding="utf-8"))
-YEAR_FIX = {"ELad7LYiuMo": 2022}  # INF 2022 SS 概念影片，2024 年才上傳到 YouTube
+YEAR_FIX = {"ELad7LYiuMo": 2022,  # INF 2022 SS 概念影片，2024 年才上傳到 YouTube
+            # 中華汽車三支由公司頻道在 2025-02-07 一次補傳，年份依維基百科
+            "X-JoyOdaV4I": 2020, "7uc40x-m0lQ": 2022, "cpicZqEpI7Q": 2022}
 for _w in WORKS:
     _w["year"] = YEAR_FIX.get(_w["id"], _w["year"])
 W = {w["id"]: w for w in WORKS}
@@ -25,6 +27,8 @@ IG = "https://www.instagram.com/hooray_richer/"
 THREADS = "https://www.threads.com/@hooray_richer"
 YT_LIST = "https://www.youtube.com/playlist?list=PLAjamVOSbwTV3yYBs1bAeBeNCo58SQiRI"
 VIMEO = "https://vimeo.com/hooraypictures"
+MAIL = "hooraypicturesltd@gmail.com"  # 恭喜發財映画業務信箱，公開於 linktr.ee/hooraypictures
+LINKTREE = "https://linktr.ee/hooraypictures"
 
 CAT = {"mv": "MV", "ad": "品牌廣告", "game": "遊戲廣告", "film": "短片・微電影", "other": "其他"}
 CAT_SHORT = {"mv": "MV", "ad": "廣告", "game": "遊戲廣告", "film": "短片", "other": "其他"}
@@ -37,6 +41,7 @@ ICON = {
     "ig": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>',
     "close": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>',
     "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
     "yt": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',
 }
 
@@ -189,14 +194,14 @@ def footer(root, en=False):
         about = ("Richer Hu (胡瑞財) is a Taiwanese director of music videos, commercials and short films, "
                  "and founder of Hooray Pictures (恭喜發財映画).")
         cols = [("Site", [(f"{root}en/", "Home"), (f"{root}works/", "All works (Chinese)"), (f"{root}", "中文網站")]),
-                ("Follow", [(IG, "Instagram"), (THREADS, "Threads"), (YT_LIST, "YouTube works playlist"), (VIMEO, "Vimeo")])]
+                ("Contact", [(f"mailto:{MAIL}", MAIL), (IG, "Instagram"), (THREADS, "Threads"), (YT_LIST, "YouTube works playlist"), (VIMEO, "Vimeo"), (LINKTREE, "Linktree")])]
         legal = ("Videos are embedded from YouTube; all rights belong to their respective owners. "
                  f"View counts as of {TODAY}.")
         colophon = "Brush lettering set in 李羽菲行草 (Lee Yu Fei Xingcao)."
     else:
         about = "胡瑞財（阿財），臺南出身的影像導演，2012 年起執導 MV，2018 年成立恭喜發財映画 HOORAY PICTURES。"
         cols = [("網站", [(f"{root}works/", "全部作品"), (f"{root}about/", "關於阿財"), (f"{root}en/", "English")]),
-                ("追蹤", [(IG, "Instagram"), (THREADS, "Threads"), (YT_LIST, "YouTube 作品清單"), (VIMEO, "Vimeo")])]
+                ("聯絡與追蹤", [(f"mailto:{MAIL}", MAIL), (IG, "Instagram"), (THREADS, "Threads"), (YT_LIST, "YouTube 作品清單"), (VIMEO, "Vimeo"), (LINKTREE, "Linktree")])]
         legal = f"本站影片皆嵌入自 YouTube，著作權屬各權利人所有。觀看次數統計至 {TODAY}。"
         colophon = "毛筆字：李羽菲行草"
     col_html = "".join(
@@ -238,15 +243,15 @@ def write(path, text):
 
 # ---------------------------------------------------------------- 內容
 FEATURED = [  # (id, 說明)
-    ("W9Fq1HC_5hg", "財導身兼編劇：一個來到城市的人，發現自己沒那麼特別，仍決定追尋自己。"),
+    ("W9Fq1HC_5hg", "阿財身兼編劇：一個來到城市的人，發現自己沒那麼特別，仍決定追尋自己。"),
     ("VS1lvYuW3LQ", "導演筆記：<q>我和你，看不到盡頭；但是，我不會逃走</q>"),
-    ("6Xu-TGL-_qk", "樂園實景拍攝，觀看逾 2,000 萬次。導演筆記：<q>最好的時光，都在那個樂園裡。</q>"),
-    ("L8sE0uaQj60", "遠赴美國大峽谷，在華拉派（Hualapai）部落引導下拍攝；入圍 Around International Film Festival 最佳短片決選。"),
-    ("ELad7LYiuMo", "INF 2022 春夏概念影片，財導身兼編劇。獲 2022 東京國際短片影展最佳導演。"),
+    ("6Xu-TGL-_qk", "2021 年的〈盛夏之約〉版本，樂園實景拍攝，觀看逾 2,000 萬次。導演筆記：<q>最好的時光，都在那個樂園裡。</q>"),
+    ("L8sE0uaQj60", "與林俊傑再度合作，遠赴美國大峽谷，在不對觀光客開放的保留區與印地安酋長協助下拍攝。"),
+    ("ELad7LYiuMo", "INF 2022 春夏概念影片。獲 2022 東京國際短片影展最佳導演、布宜諾斯艾利斯國際影展最佳劇情短片。"),
     ("Qly4kNtckkg", "從 2014 年高雄氣爆第一線人員的不離不棄出發。導演筆記：<q>愛不會消逝，只是換個方式延續</q>"),
     ("jd3LfcI4HvE", "海岸公路、逆光與海風，一趟沒有計畫、和旅伴一起出發的公路旅行。"),
     ("aF2Ow7QEsP8", "麥香原創歌曲廣告，校園裡的年輕群像，觀看逾 1,250 萬次。"),
-    ("saiJbqHBuew", "魏如萱、王柏傑主演。導演筆記：<q>好多，怪奇的珍珠，在發光</q>"),
+    ("saiJbqHBuew", "導演筆記：<q>好多，怪奇的珍珠，在發光</q>"),
 ]
 ROAD = ["p5Uhb4xKZ_E", "B-wc4W6GWa0", "Lt5HbuEpZQM", "X-JoyOdaV4I", "7uc40x-m0lQ", "cpicZqEpI7Q",
         "A6wyT4teWM8", "WqkdhD9abSQ", "s7Vao61aufo"]
@@ -266,18 +271,19 @@ AWARDS = [  # (年, 獎項, 作品, 是否重點)
     ("2022", "東京國際短片影展 Tokyo International Short Film Festival｜最佳導演", "INF《觀落陰 Translate.》", True),
     ("2022", "布宜諾斯艾利斯國際影展 Buenos Aires International Film Festival｜最佳劇情短片", "INF《觀落陰 Translate.》", True),
     ("2022", "入選 Cannes Indie Shorts Awards、Around International Film Festival Berlin、Mumbai International Film Festival", "INF《觀落陰 Translate.》", False),
-    ("2021", "第 43 屆時報廣告金像獎｜數位行銷類 家庭及個人用品項 佳作", "Style 護脊椅《綁架篇》《產品篇》", True),
-    ("2019", "金投賞 第三季「信任是金」品牌創意大賽｜季軍", "碧桂園《火星篇》（30 秒版於央視春晚播出）", False),
+    ("2020", "第 43 屆時報廣告金像獎｜數位行銷類 家庭及個人用品項 佳作", "恆隆行 Style 護脊椅《誰是綁架犯》", True),
+    ("2019", "金投賞 第三季「信任是金」品牌創意大賽｜季軍", "碧桂園《火星篇》", False),
     ("2019", "4A 創意獎｜入圍 最佳影片系列廣告", "台新法人金融「很小也能偉大」系列", False),
     ("2018", "LAIFF Awards 洛杉磯獨立影展｜最佳音樂錄影帶 決選", "李玖哲〈Stay〉", False),
     ("2018", "Around International Film Festival｜最佳短片、最佳導演 決選", "林俊傑《我繼續》微電影、《迷語》", False),
     ("2017", "MOD 微電影暨金片子創作大賽｜百萬首獎", "《迷語 Please Come Home》", True),
-    ("2017", "第 40 屆時報廣告金像獎｜華文獎 佳作；入圍 最佳廣告影片、最佳文案", "夢幻誅仙《她跟你一樣篇》", True),
+    ("2017", "第 40 屆時報廣告金像獎｜入圍 最佳廣告影片、最佳文案", "", False),
     ("2017", "4A 創意獎｜最佳影片廣告文案 佳作；入圍 最佳長秒數影片、最佳病毒影片", "夢幻誅仙《她跟你一樣篇》", True),
     ("2017", "美國金勳章國際影片競賽 The Accolade Global Film Competition｜電影短片卓越獎", "《夢的記憶》", False),
     ("2018", "第 40 屆金穗獎 影展觀摩", "《迷語 Please Come Home》", False),
-    ("2017", "城市遊牧影展 台灣 MV 競賽｜入選（2017、2018）", "LUPA〈蛙〉、林瑪黛〈Please Come Home〉", False),
-    ("2014", "MOD 微電影競賽｜校園組佳作、中華電信百萬合作獎", "《CAN'T STOP》", False),
+    ("2018", "城市遊牧影展 台灣 MV 競賽｜入選", "林瑪黛《迷語 Please Come Home》", False),
+    ("2017", "城市遊牧影展 台灣 MV 競賽｜入選", "〈蛙〉MV", False),
+    ("2014", "MOD 微電影創作大賽｜校園組特別獎、中華電信百萬合作獎", "《CAN'T STOP》", False),
     ("2012", "Street Voice 音樂小電影募集｜第三名", "踩騎歌〈身心靈不全〉", False),
 ]
 AWARDS.sort(key=lambda a: -int(a[0]))
@@ -308,12 +314,12 @@ def artists_count():
 
 def person_ld():
     return {
-        "@context": "https://schema.org", "@type": "Person", "name": "胡瑞財", "alternateName": ["Richer Hu", "阿財導演", "財導"],
+        "@context": "https://schema.org", "@type": "Person", "name": "胡瑞財", "alternateName": ["Richer Hu", "阿財導演"],
         "jobTitle": "導演", "birthPlace": "臺南", "url": BASE, "image": BASE + "assets/img/richer-hero.jpg",
         "worksFor": {"@type": "Organization", "name": "恭喜發財映画 HOORAY PICTURES"},
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "世新大學"}, {"@type": "CollegeOrUniversity", "name": "中國文化大學"}],
         "award": [f"{y} {a}（{w}）" for y, a, w, k in AWARDS if k],
-        "sameAs": [IG, THREADS, YT_LIST, VIMEO],
+        "sameAs": [IG, THREADS, YT_LIST, VIMEO, LINKTREE],
     }
 
 
@@ -331,9 +337,10 @@ def cta(root, en=False):
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h2 id="cta-title">Have a song, a brand or a story to tell?</h2>
-    <p>For music videos, commercials and short films, send Richer a message on Instagram.</p>
+    <p>For music videos, commercials and short films, email Hooray Pictures or send Richer a message on Instagram.</p>
     <div class="cta__acts">
-      <a class="btn btn--light" href="https://ig.me/m/hooray_richer" target="_blank" rel="noopener">{ICON["ig"]}Message on Instagram</a>
+      <a class="btn btn--light" href="mailto:{MAIL}">{ICON["mail"]}{MAIL}</a>
+      <a class="btn btn--line" href="https://ig.me/m/hooray_richer" target="_blank" rel="noopener">{ICON["ig"]}Message on Instagram</a>
       <a class="btn btn--line" href="{YT_LIST}" target="_blank" rel="noopener">{ICON["yt"]}YouTube playlist</a>
     </div>
   </div>
@@ -344,9 +351,10 @@ def cta(root, en=False):
   <div class="wrap">
     <p class="eyebrow">Contact ・ 合作洽詢</p>
     <h2 id="cta-title">有一首歌、一個品牌，<br>或一個故事想拍嗎？</h2>
-    <p>MV、廣告、形象影片與短片的合作邀約，歡迎直接私訊阿財的 Instagram。</p>
+    <p>MV、廣告、形象影片與短片的合作邀約，歡迎來信恭喜發財映画，或直接私訊阿財的 Instagram。</p>
     <div class="cta__acts">
-      <a class="btn btn--light" href="https://ig.me/m/hooray_richer" target="_blank" rel="noopener">{ICON["ig"]}Instagram 私訊</a>
+      <a class="btn btn--light" href="mailto:{MAIL}">{ICON["mail"]}{MAIL}</a>
+      <a class="btn btn--line" href="https://ig.me/m/hooray_richer" target="_blank" rel="noopener">{ICON["ig"]}Instagram 私訊</a>
       <a class="btn btn--line" href="{YT_LIST}" target="_blank" rel="noopener">{ICON["yt"]}YouTube 作品清單</a>
       <a class="btn btn--line" href="{THREADS}" target="_blank" rel="noopener">Threads</a>
     </div>
@@ -407,7 +415,7 @@ def build_home():
     </div>
     <div class="hero__photo">
       <img src="assets/img/richer-hero.webp" alt="胡瑞財導演，穿紅色連帽外套、手拿黑色棒球帽的人像" width="767" height="1167" fetchpriority="high">
-      <span class="hero__caption" aria-hidden="true">HU RUI-CAI ・ TAINAN ・ DIRECTOR</span>
+      <span class="hero__caption" aria-hidden="true">HU JUI-TSAI ・ TAINAN ・ DIRECTOR</span>
     </div>
   </div>
 </section>
@@ -442,7 +450,7 @@ def build_home():
       </div>
       <blockquote class="pull">擅長實景結合精緻特效，講究電影美學，營造吸睛視覺；運用扣人心弦的細膩敘事，呈現大場面調度的震撼氣氛。<cite>—— 摘自導演簡歷</cite></blockquote>
       <dl class="facts">
-        <div class="fact"><dt>暱稱</dt><dd>阿財、財導</dd></div>
+        <div class="fact"><dt>暱稱</dt><dd>阿財</dd></div>
         <div class="fact"><dt>出身</dt><dd>臺南</dd></div>
         <div class="fact"><dt>學歷</dt><dd>世新大學廣電研究所 藝術創作碩士</dd></div>
         <div class="fact"><dt>公司</dt><dd>恭喜發財映画 HOORAY PICTURES</dd></div>
@@ -468,7 +476,7 @@ def build_home():
       <div>
         <p class="eyebrow">On the Road <i>✦</i> 汽機車與移動</p>
         <h2 class="sec-title" id="road-title">在路上<em>On the Road</em></h2>
-        <p class="sec-desc">從機車、汽車到租車與租賃品牌，財導把產品放進日常的人情與旅途裡。以下是汽機車相關廣告的精選，每支都可以切換完整版與短秒數版本。</p>
+        <p class="sec-desc">從機車、汽車到租車與租賃品牌，阿財把產品放進日常的人情與旅途裡。以下是汽機車相關廣告的精選，每支都可以切換完整版與短秒數版本。</p>
       </div>
       <a class="link-more" href="works/?cat=ad">全部品牌廣告 {ICON["arrow"]}</a>
     </div>
@@ -589,16 +597,16 @@ TIMELINE = [
     ("求學時期", "從新聞系到廣電研究所", "中國文化大學新聞系畢業，進入世新大學廣電研究所，取得藝術創作碩士。參與公視人生劇展《雨》（製片統籌、協力剪接）、短片《下落村的來電》（策劃、記錄攝影師、演員），也擔任陳綺貞、盧廣仲 DVD 的紀錄攝影。"),
     ("2012", "開始執導 MV", "〈身心靈不全〉獲 Street Voice 音樂小電影募集第三名。"),
     ("2013", "電影《總舖師》主題曲", "擔任糯米糰〈三八阿花吹喇叭〉MV 執行導演。"),
-    ("2014", "MOD 微電影競賽", "《CAN'T STOP》獲校園組佳作與中華電信百萬合作獎，之後完成百萬合作獎作品《夢的記憶》。"),
-    ("2016", "與魏如萱合作", "魏如萱〈你啊你啊〉，由魏如萱、王柏傑主演。"),
-    ("2017", "得獎年", "《迷語 Please Come Home》獲 MOD 金片子百萬首獎；夢幻誅仙《她跟你一樣篇》獲 4A 創意獎與時報廣告金像獎肯定。同年拍攝方泂鑌〈最笨的人是我〉、李玖哲〈Stay〉與〈Will You Remember Me〉二部曲。"),
+    ("2014", "MOD 微電影創作大賽", "《CAN'T STOP》獲校園組特別獎與中華電信百萬合作獎，之後以百萬製作費完成《夢的記憶》。同年與盧廣仲共同執導〈天然的最好〉。"),
+    ("2016", "與魏如萱合作", "魏如萱〈你啊你啊〉；再與盧廣仲共同執導〈手機仔（二）〉。"),
+    ("2017", "得獎年", "《迷語 Please Come Home》獲 MOD 金片子百萬首獎；夢幻誅仙《她跟你一樣篇》獲 4A 創意獎最佳影片廣告文案佳作。同年拍攝方泂鑌〈最笨的人是我〉、李玖哲〈Stay〉與〈Will You Remember Me〉。"),
     ("2018", "成立恭喜發財映画", "成立 HOORAY PICTURES。執導林俊傑〈小瓶子〉與《我繼續》微電影、王心凌〈大眠〉，參與 Google Pixel 3 創作影片計畫《靈光》，並為湖南衛視《幻樂之城》拍攝鞠婧禕〈忘年〉。"),
-    ("2019", "玖壹壹〈來個蹦蹦〉", "觀看逾 7,100 萬次，是他目前觀看次數最高的作品。碧桂園《火星篇》獲金投賞季軍並於央視春晚播出；拍攝第 30 屆金曲獎典禮主持人短片《金家有囍》。"),
-    ("2020", "告五人〈帶我去找夜生活〉", "觀看逾 4,600 萬次；同年拍攝王心凌〈MY! CYNDI!〉。"),
-    ("2021", "〈愛在夏天〉與〈終點起點〉", "告五人〈愛在夏天〉、梁靜茹〈昨天，一點愛〉、魚丁糸〈終點起點〉；Style 護脊椅廣告獲第 43 屆時報廣告金像獎佳作。"),
+    ("2019", "玖壹壹〈來個蹦蹦〉", "觀看逾 7,100 萬次，是他目前觀看次數最高的作品。碧桂園《火星篇》獲金投賞「信任是金」品牌創意大賽季軍。"),
+    ("2020", "告五人〈帶我去找夜生活〉", "觀看逾 4,600 萬次；同年拍攝王心凌〈MY! CYNDI!〉。Style 護脊椅廣告《誰是綁架犯》獲第 43 屆時報廣告金像獎數位行銷類佳作。"),
+    ("2021", "〈愛在夏天－盛夏之約〉與〈終點起點〉", "告五人〈愛在夏天－盛夏之約〉、梁靜茹〈昨天，一點愛〉、魚丁糸〈終點起點〉。"),
     ("2022", "東京最佳導演", "INF《觀落陰 Translate.》獲東京國際短片影展最佳導演、布宜諾斯艾利斯國際影展最佳劇情短片。"),
     ("2024", "演唱會與影集", "張惠妹 ASMR MaXXX 演唱會前夜微電影《分手票》；告五人〈從未見過的海〉（Netflix 影集《影后》序曲）。"),
-    ("2025", "汽車與企業形象", "中華汽車大ㄟ篇、我來篇、買床篇；中租控股企業形象影片，結合 AI 製作片段。"),
+    ("2025", "中租控股企業形象", "中租控股企業形象影片，結合 AI 製作片段，15 秒版〈成為關鍵力量〉觀看逾千萬次。"),
     ("2026", "阿財導演筆記", "在 Instagram 開始撰寫「阿財導演筆記」。執導蔡旻佑〈改口〉、徐若瑄〈莫等以後〉，以及第 37 屆金曲獎特別貢獻獎（林煌坤）典禮影片。"),
 ]
 EARLY = [
@@ -606,8 +614,7 @@ EARLY = [
     ("短片《下落村的來電》", "策劃、記錄攝影師、演員｜台北電影節最佳短片、國際學生金獅獎金獅獎、金穗獎優等"),
     ("陳綺貞《A Piece of Summer 2》、盧廣仲《Good Morning, Good Evening》", "DVD 紀錄攝影"),
     ("梁文音〈寂寞之光〉", "副導演"),
-    ("Google Pixel 3 × PPAPER《靈光》", "與盧建彰、黃信堯、沈可尚等七位導演及攝影師共同參與的 Pixel 3 創作計畫"),
-    ("第 30 屆金曲獎", "典禮主持人短片《金家有囍》"),
+    ("Google Pixel 3《靈光》", "Google 邀請盧建彰、黃信堯、沈可尚等七位導演及攝影師，用 Pixel 3 拍攝的創作計畫"),
 ]
 PRESS = [  # (年, 標題, 來源, 網址, 影片 id 或 None)
     ("2026", "【人物專訪】從新聞到影像創作：胡瑞財用鏡頭說故事", "medianewsonline", None, "2vIYgAL3mk4"),
@@ -639,9 +646,9 @@ def build_about():
     <div class="reveal reveal-d1">
       <p class="eyebrow">About <i>✦</i> 關於</p>
       <h1 class="page-title">關於阿財<em>About</em></h1>
-      <p class="page-lead">胡瑞財，大家叫他阿財、財導。臺南出身的影像導演，恭喜發財映画 HOORAY PICTURES 創辦人。2012 年起執導 MV，十多年來累計超過 300 部 MV 與廣告作品，合作過林俊傑、王心凌、告五人、玖壹壹、梁靜茹、魏如萱等音樂人，以及 YAMAHA、中華汽車、Google、台灣啤酒、中租控股等品牌。</p>
+      <p class="page-lead">胡瑞財，大家叫他阿財。臺南出身的影像導演，恭喜發財映画 HOORAY PICTURES 創辦人。2012 年起執導 MV，十多年來累計超過 300 部 MV 與廣告作品，合作過林俊傑、王心凌、告五人、玖壹壹、梁靜茹、魏如萱等音樂人，以及 YAMAHA、中華汽車、Google、台灣啤酒、中租控股等品牌。</p>
       <dl class="facts">
-        <div class="fact"><dt>暱稱</dt><dd>阿財、財導</dd></div>
+        <div class="fact"><dt>暱稱</dt><dd>阿財</dd></div>
         <div class="fact"><dt>出身</dt><dd>臺南</dd></div>
         <div class="fact"><dt>學歷</dt><dd>世新大學廣電研究所 藝術創作碩士<br>中國文化大學新聞系</dd></div>
         <div class="fact"><dt>公司</dt><dd>恭喜發財映画 HOORAY PICTURES（2018）</dd></div>
@@ -659,9 +666,10 @@ def build_about():
       <h2 class="sec-title" id="style-title">風格多變，<br>但總是在說人的故事</h2>
     </div>
     <div class="prose reveal reveal-d1">
-      <p>阿財的作品很難用一種風格歸類：有〈帶我去找夜生活〉在城市夜色裡尋找自己的年輕人，有〈愛在夏天〉的樂園實景，也有〈Will You Remember Me〉以警察為主角、源自 2014 年高雄氣爆的人間故事。他的導演簡歷這樣寫：創作風格迥異多變、題材廣泛，擅於挑戰各式影像類型；視覺奇幻強烈，大膽創新與實驗，滲透濃厚人文色彩。</p>
+      <p>阿財的作品很難用一種風格歸類：有〈帶我去找夜生活〉在城市夜色裡尋找自己的年輕人，有〈愛在夏天－盛夏之約〉的樂園實景，也有〈Will You Remember Me〉以警察為主角、源自 2014 年高雄氣爆的人間故事。Google 在 2018 年 Pixel 3 創作計畫的導演簡介裡，形容他風格多變、題材廣泛，擅長掌握敘事節奏、帶出人文色彩，也精於視覺強烈的奇幻與實驗類型，用實拍結合數位科技營造場面。</p>
       <p>他擅長把實景和精緻特效結合在一起，講究電影美學，也重視細膩的敘事。近年的作品開始結合 AI 製作片段，例如中租控股的企業形象影片；但他在「阿財導演筆記」裡也說，想多分享一些接地氣、有溫度、像「人類」做出來的影像。</p>
-      <p>回頭看自己的作品，他發現自己很常處理「獨角戲」：沒有對手演員，主角必須一個人撐起整場情緒與世界觀。這種純粹與直白，是他擅長、也喜歡的事。</p>
+      <blockquote class="pull">我就是喜歡說故事，想要說故事，若沒有故事，我不知道我為什麼要拍MV。<cite>—— 胡瑞財，<a href="https://urbannomad.tw/%E3%80%90%E5%BA%A7%E8%AB%87%E7%B4%80%E9%8C%84%E3%80%91%E7%95%B6%E9%9F%B3%E6%A8%82%E9%81%87%E4%B8%8A%E5%BD%B1%E5%83%8F/" target="_blank" rel="noopener">2018 城市遊牧影展座談〈當音樂遇上影像〉</a></cite></blockquote>
+      <p>在同一場座談裡他也說，給他最大啟發的是身邊的人，所以他的 MV 片尾一定放上工作人員名單，就算只出現幾秒鐘。</p>
     </div>
   </div>
   <div class="wrap two-col" style="margin-top:clamp(84px, 11vw, 150px)">
@@ -710,13 +718,13 @@ def build_about():
 EN_FEATURED = [
     ("W9Fq1HC_5hg", "Accusefive — “Night Life. Take Us to the Light”", "Written and directed by Richer. 46M+ views on YouTube."),
     ("VS1lvYuW3LQ", "Cyndi Wang — 大眠", "Director's note: “You and I can't see the end — but I won't run away.”"),
-    ("6Xu-TGL-_qk", "Accusefive — “Love in Summer”", "Shot on location in an amusement park; 20M+ views."),
-    ("L8sE0uaQj60", "JJ Lin — “Eagle's Eye” micro-movie", "Filmed at the Grand Canyon with guidance from the Hualapai Tribe."),
+    ("6Xu-TGL-_qk", "Accusefive — “Love in Summer” (盛夏之約, 2021)", "Shot on location in an amusement park; 20M+ views."),
+    ("L8sE0uaQj60", "JJ Lin — “Eagle's Eye” micro-movie", "Shot in a Grand Canyon reservation closed to tourists, with the help of a Native American chief."),
     ("ELad7LYiuMo", "INF — “Translate.” (觀落陰)", "Best Director, Tokyo International Short Film Festival 2022."),
     ("Qly4kNtckkg", "Nicky Lee — “Will You Remember Me”", "Inspired by first responders of the 2014 Kaohsiung gas explosions."),
     ("jd3LfcI4HvE", "Men Envy Children — “Road Trip”", "Coastal highways, backlight and sea breeze: a road trip with no plan."),
     ("aF2Ow7QEsP8", "Uni-President Mai Hsiang — 配大罐篇", "An original-song commercial with a youthful school ensemble; 12.5M+ views."),
-    ("saiJbqHBuew", "Waa Wei — “Only You”", "Starring Waa Wei and Austin Lin."),
+    ("saiJbqHBuew", "Waa Wei — “Only You”", "Director's note: “So many strange pearls, shining.”"),
 ]
 
 
@@ -736,11 +744,11 @@ def build_en():
     aw_en = [
         ("2022", "Best Director — Tokyo International Short Film Festival", "INF “Translate.”"),
         ("2022", "Best Narrative Short — Buenos Aires International Film Festival", "INF “Translate.”"),
-        ("2021", "Times Advertising Awards (43rd) — Merit, Digital Marketing", "Style ergonomic chair campaign"),
-        ("2019", "ROI Festival (金投賞) Brand Creative Competition — 3rd Place", "Country Garden “Mars” (aired on CCTV Spring Festival Gala)"),
+        ("2020", "Times Advertising Awards (43rd) — Merit, Digital Marketing", "Style ergonomic chair, “Who's the Kidnapper?”"),
+        ("2019", "ROI Festival (金投賞) Brand Creative Competition — 3rd Place", "Country Garden “Mars”"),
         ("2018", "LAIFF Awards — Best Music Video, Finalist", "Nicky Lee “Stay”"),
         ("2017", "MOD Golden Short Film Competition — Grand Prize (NT$1,000,000)", "Short film “Please Come Home”"),
-        ("2017", "4A Creative Awards — Merit, Best Copywriting; Times Advertising Awards — Merit", "Fantasy Zhu Xian “She's Just Like You”"),
+        ("2017", "4A Creative Awards — Merit, Best Film Copywriting", "Fantasy Zhu Xian “She's Just Like You”"),
         ("2017", "The Accolade Global Film Competition — Award of Excellence", "“Memories of Dreams”"),
     ]
     aw = "".join(f'<li class="award award--key"><time>{y}</time><h3>{E(a)}</h3><p>{E(w)}</p></li>' for y, a, w in aw_en)
@@ -787,7 +795,7 @@ def build_en():
       <h2 class="sec-title" id="about-title" style="letter-spacing:.01em">A storyteller from journalism school</h2>
       <div class="prose" style="margin-top:28px">
         <p>Richer studied journalism at Chinese Culture University and earned an MFA from Shih Hsin University's Graduate Institute of Radio, Television &amp; Film. As a student he worked on award-winning films, including the PTS television film 《雨》, as production coordinator and co-editor.</p>
-        <p>His style shifts from project to project — a newcomer finding their own way through the city at night in Accusefive's “Night Life” (which he also wrote), the theme-park summer of “Love in Summer”, the heartbreaking police drama of Nicky Lee's “Will You Remember Me”. He likes to combine real locations with refined visual effects, cinematic aesthetics and intimate storytelling.</p>
+        <p>His style shifts from project to project — a newcomer finding their own way through the city at night in Accusefive's “Night Life” (which he also wrote), the theme-park summer of “Love in Summer – 盛夏之約”, the heartbreaking police drama of Nicky Lee's “Will You Remember Me”. He likes to combine real locations with refined visual effects, cinematic aesthetics and intimate storytelling.</p>
         <p>In 2026 he started writing <i>Director's Notes</i> on Instagram, revisiting each music video and the people who made it.</p>
       </div>
     </div>
