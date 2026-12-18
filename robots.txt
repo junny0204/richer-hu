@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://junny0204.github.io/richer-hu/sitemap.xml
