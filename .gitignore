@@ -1,0 +1,3 @@
+# 子集化用的原始字型（數十 MB），說明見 tools/subset_fonts.py
+tools/fonts-src/
+__pycache__/

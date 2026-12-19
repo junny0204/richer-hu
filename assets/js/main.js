@@ -2,9 +2,11 @@
 (() => {
   const d = document;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const L = d.documentElement.lang.startsWith("en")
-    ? { main: "Main", close: "Close", yt: "Watch on YouTube ↗", play: "Play" }
-    : { main: "正片", close: "關閉", yt: "在 YouTube 觀看 ↗", play: "播放" };
+  const L = d.documentElement.lang.startsWith("en") ? { main: "Main" } : { main: "正片" };
+  /* 對話框打開時，頁面其他部分設為 inert：鍵盤、讀螢幕軟體都不會跑到後面 */
+  const setInert = (keep, on) => [...d.body.children].forEach((el) => {
+    if (el !== keep && !el.contains(keep) && el.tagName !== "SCRIPT") el.inert = on;
+  });
 
   /* 頁首：捲動後加底色 */
   const head = d.querySelector(".site-head");
@@ -15,11 +17,20 @@
   /* 手機選單 */
   const menuBtn = d.querySelector(".menu-btn");
   const setNav = (open) => {
+    if (d.body.classList.contains("nav-open") === open) return;
     d.body.classList.toggle("nav-open", open);
     if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
+    if (head) setInert(head, open);
   };
-  if (menuBtn) menuBtn.addEventListener("click", () => setNav(!d.body.classList.contains("nav-open")));
-  d.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => setNav(false)));
+  if (menuBtn) {
+    menuBtn.addEventListener("click", () => setNav(!d.body.classList.contains("nav-open")));
+    d.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => setNav(false)));
+    d.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && d.body.classList.contains("nav-open")) { setNav(false); menuBtn.focus(); }
+    });
+    /* 選單開著時把視窗拉寬（或平板轉橫向），選單樣式消失，要一起關掉 */
+    matchMedia("(max-width: 860px)").addEventListener("change", (e) => { if (!e.matches) setNav(false); });
+  }
 
   /* 進場動畫 */
   const reveals = d.querySelectorAll(".reveal");
@@ -48,58 +59,87 @@
     counters.forEach((el) => cio.observe(el));
   }
 
+  /* 手機上左右滑動的相簿：能捲動時才放進 Tab 順序，用鍵盤方向鍵也能捲（WCAG 2.1.1）；桌機不能捲，就不多一個停留點 */
+  const galleryName = d.documentElement.lang.startsWith("en") ? "Photos (scroll sideways)" : "片場照片（可左右滑動）";
+  d.querySelectorAll(".gallery").forEach((g) => {
+    const update = () => {
+      const scrolls = g.scrollWidth > g.clientWidth + 1;
+      if (scrolls) { g.tabIndex = 0; g.setAttribute("role", "region"); g.setAttribute("aria-label", galleryName); }
+      else ["tabindex", "role", "aria-label"].forEach((x) => g.removeAttribute(x));
+    };
+    update();
+    if ("ResizeObserver" in window) new ResizeObserver(update).observe(g);
+  });
+
   /* 影片燈箱 */
   const lb = d.getElementById("lightbox");
   if (lb) {
     const frame = lb.querySelector(".lightbox__frame");
+    const blocked = lb.querySelector(".lightbox__blocked");
+    const blockedLink = blocked.querySelector("a");
     const title = lb.querySelector(".lightbox__title");
     const meta = lb.querySelector(".lightbox__meta");
     const note = lb.querySelector(".lightbox__note");
     const chips = lb.querySelector(".chips");
     const yt = lb.querySelector(".lightbox__yt");
     const closeBtn = lb.querySelector(".lightbox__close");
-    let lastFocus = null;
+    let lastFocus = null, thumb = "";
 
-    const play = (id, label) => {
-      frame.innerHTML = "";
+    const clearFrame = () => { const f = frame.querySelector("iframe"); if (f) f.remove(); };
+
+    /* 影片擁有者不允許外站播放（data/noembed.json）時，不嵌入播放器，改顯示縮圖與 YouTube 連結 */
+    const play = (id, label, noembed) => {
+      clearFrame();
+      const url = `https://www.youtube.com/watch?v=${id}`;
+      yt.href = url;
+      chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.id === id)));
+      blocked.hidden = !noembed;
+      if (noembed) {
+        blocked.style.backgroundImage = thumb ? `url("${thumb}")` : "none";
+        blockedLink.href = url;
+        return;
+      }
       const f = d.createElement("iframe");
       f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
       f.title = `${title.textContent}${label ? "（" + label + "）" : ""}`;
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
       frame.appendChild(f);
-      yt.href = `https://www.youtube.com/watch?v=${id}`;
-      chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.id === id)));
     };
 
-    const open = (btn, startId) => {
-      lastFocus = btn;
+    const open = (btn, startId, trigger) => {
+      lastFocus = trigger || btn;
       const vers = JSON.parse(btn.dataset.versions || "[]");
+      const all = [{ id: btn.dataset.video, label: btn.dataset.mainLabel || L.main, x: btn.dataset.noembed ? 1 : 0 }, ...vers];
+      thumb = btn.dataset.thumb || "";
       title.textContent = btn.dataset.title || "";
       meta.textContent = btn.dataset.meta || "";
       note.textContent = btn.dataset.note || "";
       note.hidden = !btn.dataset.note;
       chips.innerHTML = "";
       if (vers.length) {
-        [{ id: btn.dataset.video, label: btn.dataset.mainLabel || L.main }, ...vers].forEach((v) => {
+        all.forEach((v) => {
           const c = d.createElement("button");
           c.type = "button"; c.className = "chip"; c.dataset.id = v.id; c.textContent = v.label;
-          c.addEventListener("click", () => play(v.id, v.label));
+          c.addEventListener("click", () => play(v.id, v.label, v.x));
           chips.appendChild(c);
         });
       }
       chips.hidden = !vers.length;
       lb.hidden = false;
       d.body.classList.add("lb-open");
-      const startLabel = (vers.find((v) => v.id === startId) || {}).label;
-      play(startId || btn.dataset.video, startLabel);
+      setInert(lb, true);
+      const start = all.find((v) => v.id === startId) || all[0];
+      play(start.id, vers.length ? start.label : "", start.x);
       closeBtn.focus();
     };
 
     const close = () => {
       lb.hidden = true;
-      frame.innerHTML = "";
+      clearFrame();
+      blocked.hidden = true;
       d.body.classList.remove("lb-open");
+      setInert(lb, false);
       if (lastFocus) lastFocus.focus();
     };
 
@@ -107,22 +147,24 @@
       const ver = e.target.closest("[data-open]");
       if (ver) {
         const main = d.getElementById(ver.dataset.open);
-        if (main) { e.preventDefault(); open(main, ver.dataset.start); }
+        if (main) { e.preventDefault(); open(main, ver.dataset.start, ver); }
         return;
       }
       const btn = e.target.closest("[data-video]");
-      if (btn && !lb.contains(btn)) { e.preventDefault(); open(btn, btn.dataset.video); }
+      if (btn && !lb.contains(btn)) { e.preventDefault(); open(btn, btn.dataset.video, btn); }
     });
     closeBtn.addEventListener("click", close);
     lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
     d.addEventListener("keydown", (e) => {
       if (lb.hidden) return;
       if (e.key === "Escape") close();
-      if (e.key === "Tab") { /* 焦點留在燈箱內 */
-        const f = [...lb.querySelectorAll("button, a[href], iframe")].filter((x) => !x.closest("[hidden]"));
-        const first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (e.key === "Tab") {
+        /* 焦點留在燈箱內，每一步都由這裡決定：Safari 預設按 Tab 會跳過連結，只處理頭尾的話焦點會跑出去 */
+        const f = [...lb.querySelectorAll("button, a[href], iframe")].filter((x) => !x.closest("[hidden]") && x.getClientRects().length);
+        if (!f.length) return;
+        e.preventDefault();
+        const i = f.indexOf(d.activeElement), n = f.length;
+        f[e.shiftKey ? (i <= 0 ? n - 1 : i - 1) : (i + 1) % n].focus();
       }
     });
   }
