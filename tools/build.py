@@ -195,9 +195,10 @@ def strip_tags(s):
 
 
 def ver(path):
-    """CSS、JS 網址後面加內容雜湊（?v=），改版後訪客不會拿到快取裡的舊檔。"""
+    """CSS、JS、Logo、圖示網址後面加內容雜湊（?v=），改版後訪客不會拿到快取裡的舊檔。
+    先把 CRLF 換成 LF：Windows 上 git 取出的文字檔是 CRLF，換行不同不該讓網址改變。"""
     import hashlib
-    return hashlib.sha1((ROOT / path).read_bytes()).hexdigest()[:8]
+    return hashlib.sha1((ROOT / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
 
 def tile(w, root, en=False):
@@ -232,14 +233,14 @@ def head(title, desc, path, root, lang="zh-Hant-TW", jsonld=None, alt_en=None, a
 <meta property="og:site_name" content="胡瑞財 Richer Hu">
 <meta property="og:title" content="{attr(title)}">
 <meta property="og:description" content="{attr(desc)}">{og_url}
-<meta property="og:image" content="{BASE}assets/img/og.jpg">
+<meta property="og:image" content="{BASE}assets/img/og.jpg?v={ver("assets/img/og.jpg")}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{"en_US" if lang == "en" else "zh_TW"}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-<link rel="icon" href="{root}favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
+<link rel="icon" href="{root}favicon.svg?v={ver("favicon.svg")}" type="image/svg+xml">
+<link rel="icon" href="{root}favicon-32.png?v={ver("favicon-32.png")}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{root}apple-touch-icon.png?v={ver("apple-touch-icon.png")}">
 <link rel="stylesheet" href="{root}assets/css/style.css?v={ver("assets/css/style.css")}">
 <script>document.documentElement.classList.add("js")</script>{ld}
 </head>
@@ -262,7 +263,7 @@ def header(root, current, en=False):
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="{home}">
-      <img src="{root}assets/img/seal.svg" alt="" width="38" height="38">
+      <img src="{root}assets/img/seal.svg?v={ver("assets/img/seal.svg")}" alt="" width="38" height="38">
       <span><b>胡瑞財</b><small>RICHER HU</small></span><span class="sr-only">{" (home)" if en else "（回首頁）"}</span>
     </a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="{"Menu" if en else "選單"}"><span></span><span></span></button>
@@ -298,7 +299,7 @@ def footer(root, en=False):
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="foot-brand"><img src="{root}assets/img/seal.svg" alt="" width="46" height="46"><div><b>胡瑞財</b><span>Richer Hu</span></div></div>
+        <div class="foot-brand"><img src="{root}assets/img/seal.svg?v={ver("assets/img/seal.svg")}" alt="" width="46" height="46"><div><b>胡瑞財</b><span>Richer Hu</span></div></div>
         <p class="foot-about">{about}</p>
       </div>
       {col_html}
@@ -431,7 +432,7 @@ def gallery_html(root, credit=True):
 def cta(root, en=False):
     if en:
         return f"""<section class="cta" id="contact" aria-labelledby="cta-title">
-  <img class="cta__mark" src="{root}assets/img/logo-ink.svg" alt="">
+  <img class="cta__mark" src="{root}assets/img/logo-ink.svg?v={ver("assets/img/logo-ink.svg")}" alt="">
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h2 id="cta-title">Have a song, a brand or a story to tell?</h2>
@@ -445,7 +446,7 @@ def cta(root, en=False):
 </section>
 """
     return f"""<section class="cta" id="contact" aria-labelledby="cta-title">
-  <img class="cta__mark" src="{root}assets/img/logo-ink.svg" alt="">
+  <img class="cta__mark" src="{root}assets/img/logo-ink.svg?v={ver("assets/img/logo-ink.svg")}" alt="">
   <div class="wrap">
     <p class="eyebrow">Contact ・ 合作洽詢</p>
     <h2 id="cta-title">{bx("有一首歌、一個品牌，")}<br>{bx("或一個故事想拍嗎？")}</h2>
@@ -501,7 +502,7 @@ def build_home():
       <p class="eyebrow reveal">Director <i>✦</i> 恭喜發財映画 Hooray Pictures</p>
       <h1 class="hero__name reveal reveal-d1" id="hero-title">
         <img src="assets/img/name.svg" alt="胡瑞財" width="840" height="300" fetchpriority="high">
-        <img class="hero__seal" src="assets/img/seal.svg" alt="" width="88" height="88">
+        <img class="hero__seal" src="assets/img/seal.svg?v={ver("assets/img/seal.svg")}" alt="" width="88" height="88">
       </h1>
       <p class="hero__en reveal reveal-d1">Richer Hu<span>Film &amp; Music Video Director</span></p>
       <p class="hero__tag reveal reveal-d2">{bx("把音樂變成影像，把影像變成故事。")}</p>
@@ -537,7 +538,7 @@ def build_home():
   <div class="wrap intro">
     <div class="intro__photo reveal">
       <img src="assets/img/richer-portrait.webp" alt="胡瑞財導演戴棒球帽、穿深色外套的人像" width="1080" height="1080" loading="lazy">
-      <img class="stamp" src="assets/img/seal.svg" alt="" width="84" height="84">
+      <img class="stamp" src="assets/img/seal.svg?v={ver("assets/img/seal.svg")}" alt="" width="84" height="84">
     </div>
     <div class="reveal reveal-d1">
       <p class="eyebrow">About <i>✦</i> 認識阿財</p>
@@ -875,7 +876,7 @@ def build_en():
   <div class="wrap">
     <div class="hero__copy">
       <p class="eyebrow">Director <i>✦</i> Hooray Pictures</p>
-      <h1 class="hero__name" id="hero-title"><img src="{root}assets/img/name.svg" alt="胡瑞財 Richer Hu" width="840" height="300" fetchpriority="high"><img class="hero__seal" src="{root}assets/img/seal.svg" alt="" width="88" height="88"></h1>
+      <h1 class="hero__name" id="hero-title"><img src="{root}assets/img/name.svg" alt="胡瑞財 Richer Hu" width="840" height="300" fetchpriority="high"><img class="hero__seal" src="{root}assets/img/seal.svg?v={ver("assets/img/seal.svg")}" alt="" width="88" height="88"></h1>
       <p class="hero__en">Richer Hu<span>Film &amp; Music Video Director</span></p>
       <p class="hero__tag" lang="en" style="letter-spacing:.02em;font-family:var(--latin);font-style:italic;font-weight:400;font-size:clamp(26px,2.8vw,36px)">Turning music into images, and images into stories.</p>
       <p class="hero__lead">Known to friends and crews as “Ah-Tsai”, Richer Hu is a director from Tainan, Taiwan. Since 2012 he has directed more than 300 music videos and commercials — for artists such as JJ Lin, Cyndi Wang, Accusefive and Nine One One, and brands such as YAMAHA, Google and China Motor Corporation — and founded his own studio, Hooray Pictures (恭喜發財映画), in 2018.</p>
