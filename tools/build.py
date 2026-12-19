@@ -431,7 +431,7 @@ def gallery_html(root, credit=True):
 def cta(root, en=False):
     if en:
         return f"""<section class="cta" id="contact" aria-labelledby="cta-title">
-  <img class="cta__mark" src="{root}assets/img/seal.svg" alt="">
+  <img class="cta__mark" src="{root}assets/img/logo-ink.svg" alt="">
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h2 id="cta-title">Have a song, a brand or a story to tell?</h2>
@@ -445,7 +445,7 @@ def cta(root, en=False):
 </section>
 """
     return f"""<section class="cta" id="contact" aria-labelledby="cta-title">
-  <img class="cta__mark" src="{root}assets/img/seal.svg" alt="">
+  <img class="cta__mark" src="{root}assets/img/logo-ink.svg" alt="">
   <div class="wrap">
     <p class="eyebrow">Contact ・ 合作洽詢</p>
     <h2 id="cta-title">{bx("有一首歌、一個品牌，")}<br>{bx("或一個故事想拍嗎？")}</h2>
