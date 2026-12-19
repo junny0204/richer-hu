@@ -38,9 +38,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 
 /* ---------- 頁首 ---------- */
-.site-head { position: fixed; inset: 0 0 auto; z-index: 60; border-bottom: 1px solid transparent;
-  transition: background .35s, border-color .35s, backdrop-filter .35s; }
-.site-head.is-solid, body.nav-open .site-head { background: rgba(12, 11, 10, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-color: var(--line-d); }
+.site-head { position: fixed; inset: 0 0 auto; z-index: 60; border-bottom: 1px solid transparent; transition: border-color .35s; }
+/* 底色與毛玻璃放在偽元素上：backdrop-filter 會讓元素變成 fixed 子元素的定位基準，
+   直接加在頁首，手機的全螢幕選單（.nav）會被壓進 64px 高的頁首，「作品」「關於」跑到螢幕外 */
+.site-head::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: background .35s, backdrop-filter .35s; }
+.site-head.is-solid, body.nav-open .site-head { border-color: var(--line-d); }
+.site-head.is-solid::before, body.nav-open .site-head::before { background: rgba(12, 11, 10, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; height: var(--head); }
 .brand { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; }
 .brand img { width: 38px; height: 38px; }
